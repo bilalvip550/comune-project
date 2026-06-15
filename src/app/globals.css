@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --green: #1a6b3c;
+    --green-dark: #0f4726;
+    --green-light: #e8f4ee;
+    --gold: #b8922a;
+    --gold-light: #f5e9cc;
+    --white: #ffffff;
+    --gray-50: #f8f9fa;
+    --gray-900: #212529;
+
+    --background: 0 0% 100%;
+    --foreground: 210 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 15%;
+    --primary: 148 61% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 148 30% 94%;
+    --secondary-foreground: 148 61% 20%;
+    --muted: 210 17% 98%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 43 62% 44%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 148 61% 26%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-cairo antialiased;
+  }
+}
+
+@layer components {
+  .container-main {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-green-dark md:text-3xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-green px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-dark;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border-2 border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10;
+  }
+
+  .card-sharp {
+    @apply rounded-md border border-gray-200 bg-white;
+  }
+
+  .ticker-wrap:hover .ticker-content {
+    animation-play-state: paused;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
