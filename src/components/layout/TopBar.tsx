@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { getHijriDate, getGregorianDate } from "@/lib/utils";
 import { EXTERNAL_LINKS } from "@/lib/constants";
+import { useLanguage } from "@/components/LanguageContext";
 
 export function TopBar() {
   const [hijriDate, setHijriDate] = useState("");
   const [gregorianDate, setGregorianDate] = useState("");
+  const { language, toggleLanguage, t, isRtl } = useLanguage();
 
   useEffect(() => {
     setHijriDate(getHijriDate());
@@ -38,7 +40,7 @@ export function TopBar() {
             rel="noopener noreferrer"
             className="transition-colors hover:text-white"
           >
-            {EXTERNAL_LINKS.interior.label}
+            {t("top.interior")}
           </Link>
           <span className="text-white/30">|</span>
           <Link
@@ -47,15 +49,16 @@ export function TopBar() {
             rel="noopener noreferrer"
             className="transition-colors hover:text-white"
           >
-            {EXTERNAL_LINKS.communes.label}
+            {t("top.communes")}
           </Link>
           <span className="text-white/30">|</span>
           <button
             type="button"
+            onClick={toggleLanguage}
             className="rounded border border-white/30 px-2 py-0.5 text-xs font-semibold transition-colors hover:bg-white/10"
-            aria-label="Switch to French"
+            aria-label={isRtl ? "Switch to French" : "التبديل للعربية"}
           >
-            FR
+            {language === "ar" ? "FR" : "عربي"}
           </button>
         </div>
       </div>

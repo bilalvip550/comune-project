@@ -2,14 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import ReactMarkdown from "react-markdown";
 import { NEWS_CATEGORIES, type NewsCategory } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import { RichTextEditor } from "@/components/admin/RichTextEditor";
 
 interface Props {
   params: { id: string };
@@ -28,7 +27,6 @@ export default function AdminNewsEditorPage({ params }: Props) {
   const [isPublished, setIsPublished] = useState(false);
   const [isFeatured, setIsFeatured] = useState(false);
   const [publishedAt, setPublishedAt] = useState("");
-  const [preview, setPreview] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -101,19 +99,10 @@ export default function AdminNewsEditorPage({ params }: Props) {
       </div>
 
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <Label>المحتوى (Markdown)</Label>
-          <button type="button" onClick={() => setPreview(!preview)} className="text-sm text-green hover:underline">
-            {preview ? "تحرير" : "معاينة"}
-          </button>
+        <div className="mb-2">
+          <Label>المحتوى</Label>
         </div>
-        {preview ? (
-          <div className="prose min-h-[300px] rounded-md border border-gray-200 p-4">
-            <ReactMarkdown>{bodyAr}</ReactMarkdown>
-          </div>
-        ) : (
-          <Textarea value={bodyAr} onChange={(e) => setBodyAr(e.target.value)} rows={12} />
-        )}
+        <RichTextEditor value={bodyAr} onChange={setBodyAr} bucket="news" />
       </div>
 
       <div>

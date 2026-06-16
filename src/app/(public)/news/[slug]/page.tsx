@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import ReactMarkdown from "react-markdown";
 import {
   getNewsBySlug,
   getRelatedNews,
@@ -66,9 +65,10 @@ export default async function NewsDetailPage({ params }: Props) {
             <h1 className="mb-6 text-2xl font-black text-green-dark md:text-4xl">
               {article.title_ar}
             </h1>
-            <div className="prose prose-green max-w-none text-gray-700 leading-relaxed">
-              <ReactMarkdown>{article.body_ar}</ReactMarkdown>
-            </div>
+            <div 
+              className="prose prose-green max-w-none text-gray-700 leading-relaxed ql-editor"
+              dangerouslySetInnerHTML={{ __html: article.body_ar }}
+            />
           </article>
 
           <aside>

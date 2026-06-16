@@ -6,7 +6,7 @@
 
 - Next.js 14 (App Router)
 - TypeScript
-- Supabase (PostgreSQL + Auth + Storage)
+- MySQL (Database)
 - Tailwind CSS + shadcn/ui-style components
 - Arabic RTL (Cairo font)
 
@@ -18,12 +18,14 @@
 cp .env.local.example .env.local
 ```
 
-2. Fill in your Supabase credentials in `.env.local`:
+2. Fill in your MySQL credentials in `.env.local`:
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
+MYSQL_HOST=localhost
+MYSQL_USER=root
+MYSQL_PASSWORD=root
+MYSQL_DATABASE=fkih_ben_salah
+JWT_SECRET=supersecretjwtkey_change_in_production
 ```
 
 3. Install and run:
@@ -40,17 +42,12 @@ Open [http://localhost:3000](http://localhost:3000)
 - `src/app/(public)/` — Public website pages
 - `src/app/admin/` — Admin dashboard (`/admin/*`)
 - `src/components/` — UI and feature components
-- `src/lib/supabase/` — Supabase clients and queries
+- `src/lib/db/` — MySQL clients and queries
 - `src/middleware.ts` — Protects `/admin/*` routes
 
-## Supabase Setup
+## MySQL Setup
 
-Ensure these storage buckets exist:
-- `news-covers`
-- `members`
-- `projects`
-
-Enable RLS policies for public read on published content and authenticated admin write.
+Run the `mysql_schema.sql` file in your local MySQL instance to create the database schema.
 
 ## Deploy
 
@@ -61,4 +58,4 @@ Deploy to Vercel and add the same environment variables.
 - Login: `/login`
 - Dashboard: `/admin/dashboard`
 
-Create admin users via Supabase Auth dashboard.
+Create admin users manually via the database.

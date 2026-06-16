@@ -1,11 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { DEFAULT_CITY_STATS } from "@/lib/constants";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface HeroSectionProps {
   settings?: Record<string, string>;
 }
 
 export function HeroSection({ settings = {} }: HeroSectionProps) {
+  const { t } = useLanguage();
   const stats = {
     population: settings.population ?? DEFAULT_CITY_STATS.population,
     council_members: settings.council_members ?? DEFAULT_CITY_STATS.council_members,
@@ -15,40 +19,43 @@ export function HeroSection({ settings = {} }: HeroSectionProps) {
   };
 
   return (
-    <section className="bg-gradient-to-bl from-green-dark to-green py-16 md:py-24">
-      <div className="container-main grid items-center gap-12 lg:grid-cols-2">
+    <section 
+      className="relative py-16 md:py-24 bg-cover bg-center"
+      style={{ backgroundImage: "url('/Fkih-Ben-Salah.jpg')" }}
+    >
+      <div className="absolute inset-0 bg-green-dark/75"></div>
+      <div className="container-main relative z-10 grid items-center gap-12 lg:grid-cols-2">
         <div className="text-white">
           <p className="mb-3 text-sm font-semibold text-gold-light">
-            الموقع الرسمي — Fkih Ben Salah
+            {t("header.portal")} — Fkih Ben Salah
           </p>
           <h1 className="mb-4 text-3xl font-black leading-tight md:text-5xl">
-            جماعة الفقيه بن صالح
+            {t("header.city_name")}
             <br />
-            <span className="text-gold-light">في خدمة المواطن</span>
+            <span className="text-gold-light">{t("hero.subtitle")}</span>
           </h1>
           <p className="mb-8 max-w-lg text-base leading-relaxed text-white/80">
-            نعمل على تطوير مدينتنا وتقديم أفضل الخدمات الإدارية والاجتماعية
-            لمواطنينا الكرام. اكتشف خدماتنا الإلكترونية وتابع آخر المستجدات.
+            {t("hero.desc")}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/services" className="btn-primary">
-              الخدمات الإلكترونية
+              {t("hero.eservices")}
             </Link>
             <Link href="/news" className="btn-outline">
-              آخر الأخبار
+              {t("hero.latest_news")}
             </Link>
           </div>
         </div>
 
         <div className="rounded-md border border-white/20 bg-white/10 p-6 backdrop-blur-md">
-          <h2 className="mb-4 text-lg font-bold text-white">بيانات المدينة</h2>
+          <h2 className="mb-4 text-lg font-bold text-white">{t("stats.title")}</h2>
           <dl className="grid grid-cols-2 gap-4">
             {[
-              { label: "عدد السكان", value: stats.population, icon: "👥" },
-              { label: "أعضاء المجلس", value: stats.council_members, icon: "🏛️" },
-              { label: "سنة التأسيس", value: stats.founded, icon: "📅" },
-              { label: "الارتفاع", value: `${stats.altitude}م`, icon: "⛰️" },
-              { label: "الإقليم", value: stats.province, icon: "📍", colSpan: true },
+              { label: t("stats.population"), value: stats.population, icon: "👥" },
+              { label: t("stats.council"), value: stats.council_members, icon: "🏛️" },
+              { label: t("stats.founded"), value: stats.founded, icon: "📅" },
+              { label: t("stats.altitude"), value: `${stats.altitude}m`, icon: "⛰️" },
+              { label: t("stats.province"), value: stats.province, icon: "📍", colSpan: true },
             ].map((item) => (
               <div
                 key={item.label}
